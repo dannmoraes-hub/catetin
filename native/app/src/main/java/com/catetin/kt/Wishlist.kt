@@ -95,9 +95,6 @@ private fun MoneyDialog(screen: Screen, w: Wish, mode: String, close: () -> Unit
     val info = wishInfo(w, screen.today)
     var amount by remember { mutableStateOf(if (mode == "buy") grouped(w.price) else "") }
     var error by remember { mutableStateOf("") }
-    var celebrate by remember { mutableStateOf<Long?>(null) }
-
-    celebrate?.let { Party(w.name, it, close); return }
 
     val title = mapOf("save" to "Nabung: ", "take" to "Ambil tabungan: ", "buy" to "Beli: ").getValue(mode) + w.name
     val text = when (mode) {
@@ -116,10 +113,10 @@ private fun MoneyDialog(screen: Screen, w: Wish, mode: String, close: () -> Unit
             val outs = data.cats.filter { it.type == "out" }
             val cat = (outs.find { it.id == "belanja" } ?: outs.firstOrNull())?.id ?: "lain"
             val t = Tx(newId(), screen.today, "out", n, cat, "Wishlist: " + w.name.take(100))
-            // kartu lama tetap dipakai sampai perayaan ditutup, jadi id tidak diganti di sini
-            screen.update(data.copy(tx = data.tx + t, wishes = data.wishes.map { if (it.id == w.id) it.copy(txId = t.id) else it }))
+            screen.update(data.copy(tx = data.tx + t, wishes = data.wishes.map { if (it.id == w.id) it.copy(id = id, txId = t.id) else it }))
             screen.setMonth(screen.today.substring(0, 7))
-            celebrate = n
+            close()
+            screen.celebrate(w.name, n)
         } else {
             val next = w.copy(id = id, deposits = w.deposits + Deposit(screen.today, if (mode == "save") n else -n))
             screen.update(data.copy(wishes = data.wishes.map { if (it.id == w.id) next else it }))

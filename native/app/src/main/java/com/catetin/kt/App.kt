@@ -43,6 +43,7 @@ class Screen(
     val toast: (message: String, undo: (() -> Unit)?) -> Unit,
     val setMonth: (String) -> Unit,
     val goTo: (Int) -> Unit,
+    val celebrate: (name: String, amount: Long) -> Unit,
 ) {
     val data get() = store.data
     fun update(next: AppData) = store.update(next)
@@ -62,6 +63,8 @@ fun App(store: Store, catatRequest: Boolean, catatHandled: () -> Unit) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
         var sheet by remember { mutableStateOf(false) }
         var editing by remember { mutableStateOf<Tx?>(null) }
+        // di tingkat aplikasi: kartu barang yang dibeli bisa keluar dari layar
+        var party by remember { mutableStateOf<Pair<String, Long>?>(null) }
         var askExit by remember { mutableStateOf(false) }
         var intro by rememberSaveable { mutableStateOf(true) }
         val snackbar = remember { SnackbarHostState() }
@@ -93,6 +96,7 @@ fun App(store: Store, catatRequest: Boolean, catatHandled: () -> Unit) {
             },
             setMonth = { month = it },
             goTo = { tab = it },
+            celebrate = { name, amount -> party = name to amount },
         )
 
         LaunchedEffect(catatRequest) {
@@ -149,6 +153,7 @@ fun App(store: Store, catatRequest: Boolean, catatHandled: () -> Unit) {
         }
 
         if (sheet) TxSheet(screen, editing) { sheet = false }
+        party?.let { (name, amount) -> Party(name, amount) { party = null } }
         if (askExit) Confirm("Keluar aplikasi?", "Catatan Anda sudah tersimpan.", "Keluar", false, { askExit = false }) { (context as Activity).finish() }
 
         if (intro) {

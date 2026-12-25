@@ -8,3 +8,7 @@
 
 Simpan `KUNCI_RAHASIA.txt` baik-baik dan JANGAN di-upload ke repo.
 Ikon dan layar pembuka ada di folder `resources/` (ikut diupload). APK ini versi debug untuk pemakaian pribadi, bukan untuk Play Store.
+
+## Catetin Native (Kotlin)
+
+Versi tanpa web ada di folder `native/`. Build: tab Actions > Build APK Native, lalu unduh artifact `catetin-native-apk`.

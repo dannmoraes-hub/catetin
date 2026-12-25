@@ -1,0 +1,12 @@
+{
+  "appId": "com.catetin.app",
+  "appName": "Catetin",
+  "webDir": "www",
+  "android": { "adjustMarginsForEdgeToEdge": "auto" },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_catetin",
+      "iconColor": "#0F6B4F"
+    }
+  }
+}
